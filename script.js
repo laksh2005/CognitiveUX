@@ -115,7 +115,7 @@ function createPrivilegeCards() {
         ${item.offer ? `<p class="privilege-offer">${item.offer}</p>` : ''}
         <p class="privilege-detail">${item.detail}</p>
         ${item.brand ? `<p class="privilege-brand">${item.brand}</p>` : ''}
-        <p class="privilege-small">Terms and conditions apply</p>
+        <p class="privilege-small"></p>
       </div>
     `;
     stage.appendChild(card);

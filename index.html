@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cognitive UX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Cognitive UX build home">
+      <span class="brand-mark">CX</span>
+      <span>Cognitive UX</span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#privileges">Privileges</a>
+      <a href="#chapters">Chapters</a>
+      <a href="#lead-form">Lead Form</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">Cognitive UX Build</p>
+        <h1>Interactive credit-card and video UX built with vanilla code.</h1>
+        <p class="subtitle">A production-minded dummy website containing all three required parts: a replicated privilege carousel, video chapters, and a timed lead capture form.</p>
+      </div>
+      <div class="hero-panel glass-card">
+        <div class="metric-row">
+          <span>Stack</span>
+          <strong>HTML / CSS / JS</strong>
+        </div>
+        <div class="metric-row">
+          <span>Libraries</span>
+          <strong>None</strong>
+        </div>
+        <div class="metric-row">
+          <span>Interactions</span>
+          <strong>Carousel, chapters, timed form</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="privileges" class="section-shell reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Part 1</p>
+        <h2>Exclusive Privileges</h2>
+        <p class="subtitle">A close visual replica of the referenced ICICI privilege carousel section, including angled side cards, arrow controls, dots, and responsive behavior.</p>
+      </div>
+
+      <div class="icici-frame" aria-label="Exclusive Privileges replica">
+        <h3>Exclusive Privileges</h3>
+        <button class="privilege-arrow prev" type="button" aria-label="Previous privilege">&lsaquo;</button>
+        <div class="privilege-stage" id="privilegeStage"></div>
+        <button class="privilege-arrow next" type="button" aria-label="Next privilege">&rsaquo;</button>
+        <div class="privilege-dots" id="privilegeDots" aria-label="Privilege carousel pagination"></div>
+      </div>
+    </section>
+
+    <section id="chapters" class="section-shell reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Part 2</p>
+        <h2>Video Chapters Carousel</h2>
+        <p class="subtitle">Switch between the assigned YouTube videos, jump to suitable chapters, and generate chapter code from a pasted YouTube URL.</p>
+      </div>
+
+      <div class="video-layout">
+        <article class="video-card glass-card">
+          <div class="video-shell">
+            <div id="chapterPlayer" class="youtube-player" aria-label="YouTube video with chapters"></div>
+          </div>
+          <div class="video-controls">
+            <button class="icon-btn" id="videoPrev" type="button" aria-label="Previous video">&lsaquo;</button>
+            <div class="video-tabs" id="videoTabs" role="tablist" aria-label="Video carousel"></div>
+            <button class="icon-btn" id="videoNext" type="button" aria-label="Next video">&rsaquo;</button>
+          </div>
+        </article>
+
+        <aside class="chapter-panel glass-card">
+          <div>
+            <p class="eyebrow">Now Playing</p>
+            <h3 id="activeVideoTitle">Video</h3>
+          </div>
+          <div class="chapter-progress" aria-hidden="true">
+            <span id="chapterProgressBar"></span>
+          </div>
+          <div class="chapter-list" id="chapterList"></div>
+        </aside>
+      </div>
+
+      <div class="generator glass-card">
+        <div class="generator-copy">
+          <p class="eyebrow">Automated Chapter System</p>
+          <h3>Paste a YouTube URL</h3>
+          <p>The static prototype parses the URL, detects whether it matches an assigned video, then creates practical chapter points and embed-ready code. Unknown videos receive a reusable heuristic chapter structure.</p>
+        </div>
+        <form class="generator-form" id="chapterGenerator">
+          <label for="youtubeUrl">YouTube URL</label>
+          <div class="input-row">
+            <input id="youtubeUrl" name="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=RJTCAL1DRro" required>
+            <button type="submit">Generate</button>
+          </div>
+        </form>
+        <pre class="code-output" id="chapterOutput" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <section id="lead-form" class="section-shell reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Part 3</p>
+        <h2>Timed Lead Form On Video</h2>
+        <p class="subtitle">The form appears six seconds after the viewer starts the embedded video, with a smooth overlay that can be dismissed or submitted.</p>
+      </div>
+
+      <div class="lead-demo glass-card">
+        <div class="lead-video">
+          <div id="leadPlayer" class="youtube-player" aria-label="Lead capture YouTube video"></div>
+          <button class="play-gate" id="playGate" type="button" aria-label="Play video and start lead timer">
+            <span class="play-icon"></span>
+            <span>Play demo</span>
+          </button>
+          <div class="lead-overlay" id="leadOverlay" aria-hidden="true">
+            <form class="lead-form" id="leadCapture">
+              <button class="close-form" id="closeLeadForm" type="button" aria-label="Close lead form">&times;</button>
+              <p class="eyebrow">Personalised Offer</p>
+              <h3>Get a callback</h3>
+              <p class="form-note">You have watched the first 6 seconds. Share your details to continue with a tailored offer.</p>
+              <div class="field-grid">
+                <label>Name<input type="text" name="name" placeholder="Aarav Mehta" required></label>
+                <label>Mobile<input type="tel" name="mobile" placeholder="9876543210" pattern="[0-9]{10}" required></label>
+                <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+              </div>
+              <button class="submit-lead" type="submit">Request callback</button>
+              <span class="success-message" id="leadSuccess" role="status"></span>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Built as a vanilla HTML, CSS, and JavaScript prototype.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
